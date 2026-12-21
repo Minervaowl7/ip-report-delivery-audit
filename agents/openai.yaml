@@ -1,0 +1,4 @@
+interface:
+  display_name: "知识产权报告交付终审"
+  short_description: "只读执行知识产权报告交付前终审、跨表算术勾稽、源数据台账复算与 DOCX 净稿验收"
+  default_prompt: "使用 $ip-report-delivery-audit 对这份知识产权报告及源数据执行严格只读的交付前终审，不修改原稿，输出复核意见。"
