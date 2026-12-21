@@ -52,4 +52,4 @@ python -X utf8 -m unittest discover -s tests -v
 
 ## 许可证
 
-本项目采用 [MIT License](LICENSE) 开源。
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 协议发布（源码可用，在标准 MIT 权限基础上明确排除 Anthropic / Claude 相关主体与系统使用）。
