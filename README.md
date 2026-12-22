@@ -26,22 +26,22 @@ git clone https://github.com/Minervaowl7/ip-report-delivery-audit.git
 - [references/genre-checklists.md](references/genre-checklists.md)：预审/统计、FTO、专利导航、专利资产尽调四类证伪微清单。
 - [scripts/build_audit_pack.py](scripts/build_audit_pack.py)：Stage 0 统一预检与硬字符预算压缩简报入口。
 - [scripts/check_report_consistency.py](scripts/check_report_consistency.py)：Markdown/DOCX 算术勾稽、双稿逐格比对、非满年同比、术语漂移与表合计索引脚本。
-- [scripts/profile_excel_sources.py](scripts/profile_excel_sources.py)：Excel（`.xlsx`/`.xlsm`）与 CSV/TSV（多编码流式读取）源台账画像与脏值排查脚本。
+- [scripts/profile_excel_sources.py](scripts/profile_excel_sources.py)：Excel（`.xlsx`/`.xlsm`；旧版 `.xls` 优先借可选 `pandas`/读取器解析，不可用时显式跳过）与 CSV/TSV（多编码流式读取）源台账画像与脏值排查脚本。
 - [tests/test_audit_skill.py](tests/test_audit_skill.py)：技能结构、体积预算、零平台耦合、脱敏防泄露、独立降级运行及全部规则行为的自动化回归测试。
 
 ## 命令行校验与测试
 
-对主报告（可选配对 `.docx` 与一个或多个 `.xlsx`/`.csv`/`.tsv` 源台账）运行 Stage 0 预检简报：
+对主报告（可选配对 `.docx` 与一个或多个 `.xlsx`/`.xls`/`.csv`/`.tsv` 源台账）运行 Stage 0 预检简报（支持 `--brief-limit`、`--out-brief`、`--out-json`）：
 
 ```bash
 python -X utf8 scripts/build_audit_pack.py <主报告.md或.docx> --pair <配对.docx> --excel <台账1.xlsx或.csv> --clean-draft
 ```
 
-单独运行结构一致性检查或源台账画像：
+单独运行结构一致性检查（支持 `--brief`/`--json`）或源台账画像（默认输出简报，支持 `--max-cols`/`--json`）：
 
 ```bash
 python -X utf8 scripts/check_report_consistency.py <报告.md或.docx> --pair <配对.docx> --brief
-python -X utf8 scripts/profile_excel_sources.py <台账.xlsx或.csv> --brief
+python -X utf8 scripts/profile_excel_sources.py <台账.xlsx或.csv>
 ```
 
 运行全部单元测试（依赖 Python 3.10+ 与 `openpyxl`）：

@@ -1531,11 +1531,6 @@ def scan_target_detailed(
     return doc, pair_doc, findings, None
 
 
-def scan_target(path: Path) -> tuple[list[AuditFinding], str | None]:
-    _, _, findings, err = scan_target_detailed(path)
-    return findings, err
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("targets", nargs="+", help="Report file(s) (.md or .docx) or directories")
